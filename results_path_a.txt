@@ -1,0 +1,65 @@
+=== held-out design families (strict split) ===
+binder base rates: {'PP7': 0.116, 'MS2': 0.08, 'Qb': 0.176} 
+
+1 generic baseline (k-mers + edit distances)
+  Spearman 0.281 [0.212,0.333]  AUROC {'PP7': 0.629, 'MS2': 0.441, 'Qb': 0.538}  PR-AUC {'PP7': 0.169, 'MS2': 0.07, 'Qb': 0.188}
+2 biology (structure + position + published rule)
+  Spearman 0.304 [0.240,0.353]  AUROC {'PP7': 0.661, 'MS2': 0.574, 'Qb': 0.563}  PR-AUC {'PP7': 0.215, 'MS2': 0.128, 'Qb': 0.195}
+3 biology + ViennaRNA ensemble
+  Spearman 0.317 [0.246,0.390]  AUROC {'PP7': 0.648, 'MS2': 0.534, 'Qb': 0.556}  PR-AUC {'PP7': 0.195, 'MS2': 0.123, 'Qb': 0.198}
+
+AUROC gain of adding the ensemble features (95% interval over design families):
+         PP7    MS2     Qb
+0.025 -0.032 -0.074 -0.023
+0.500 -0.013 -0.040 -0.006
+0.975  0.008 -0.011  0.008
+
+=== among hairpins that satisfy the shape rule, do ensemble features call binders? ===
+PP7: n=2546, binder rate 0.182
+   p_closepair      AUROC 0.511
+   ctx_p_closepair  AUROC 0.519
+   p_mfe_struct     AUROC 0.483
+   dp_dT            AUROC 0.416
+   ctx_atg_open     AUROC 0.471
+   ens_div          AUROC 0.492
+MS2: n=2627, binder rate 0.113
+   p_closepair      AUROC 0.522
+   ctx_p_closepair  AUROC 0.548
+   p_mfe_struct     AUROC 0.556
+   dp_dT            AUROC 0.545
+   ctx_atg_open     AUROC 0.463
+   ens_div          AUROC 0.440
+
+=== Spearman with rscore: all rows vs non-binders only ===
+feature                 all   non-binders
+p_closepair           0.123         0.152
+p_mfe_struct          0.040         0.054
+ens_div              -0.101        -0.122
+efe                  -0.244        -0.295
+dG_ens_gap           -0.040        -0.054
+p_loop_open           0.116         0.145
+p_bulge_open          0.072         0.088
+mfe_matches           0.069         0.073
+p_closepair_30        0.121         0.147
+mfe_30               -0.245        -0.292
+p_closepair_42        0.126         0.158
+mfe_42               -0.236        -0.288
+dp_dT                 0.041         0.071
+dmfe_dT               0.229         0.243
+ctx_mfe              -0.270        -0.334
+ctx_p_closepair       0.150         0.169
+ctx_atg_open          0.004         0.042
+ctx_rbs_open          0.054         0.062
+ctx_site_intact       0.130         0.141
+
+=== MS2, 4-nt loops: identical structure, identical P(fold), different binder rate ===
+      binder_rate    n  p_fold             main_structure
+loop                                                     
+AUCA        0.505   91   0.914        (((((.((....)))))))
+AAUA        0.339   62   0.890        (((((.((....)))))))
+ACUA        0.259   54   0.890        (((((.((....)))))))
+AUUA        0.209  383   0.919        (((((.((....)))))))
+AGUA        0.156   45   0.900        (((((.((....)))))))
+UAUU        0.125   16   0.965  (((((.(((((....))))))))))
+AUAC        0.118   17   0.804  (((((.(((((....))))))))))
+UACG        0.105   19   0.765  (((((.(((((....))))))))))
